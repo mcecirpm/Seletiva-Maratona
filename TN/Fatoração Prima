@@ -39,4 +39,4 @@ while(atual > 1){
   primos.push_back(menor_primo, expoente);
 }
 
-}
+
