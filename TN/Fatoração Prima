@@ -31,12 +31,12 @@ int atual = n;
 while(atual > 1){
   int primo_atual = menor_primo[atual];
   int expoente = 0;
-  while(atual % menor_primo == 0){
-      atual /= menor_primo;
+  while(atual % primo_atual == 0){
+      atual /= primo_atual;
       expoente++;
   }
 
-  primos.push_back(menor_primo, expoente);
+  primos.push_back(primo_atual, expoente);
 }
 
 
