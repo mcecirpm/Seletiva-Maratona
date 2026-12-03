@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void dfs(vector<bool> &visitados, vector<vector<int>> &adjacencia, int v){
+    visitados[v-1] = true;
+    for(int u : adjacencia[v - 1]){
+        if(!visitados[u - 1]) dfs(visitados, adjacencia, u);
+    }
+}
