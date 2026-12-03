@@ -92,7 +92,9 @@ s.insert(5) // O(log n)
 s.count(5) // O(log n)
 
 // Encontra o elemento 5 no conjunto
-s.find(5) // O(log n)
+auto x = s.find(5) // O(log n)
+//se referir ao termo
+int cara = *(x);
 
 // Remove o elemento 5 do conjunto
 s.erase(5) // O(log n)
