@@ -1,7 +1,7 @@
 //com compressão
 for(auto [l:r] : events){
-  int pos1 = lower_bound(v.begin(), v.end(), l);
-  int pos2 = lower_bound(v.begin(), v.end(). r);
+  int pos1 = lower_bound(v.begin(), v.end(), l) - v.begin();
+  int pos2 = lower_bound(v.begin(), v.end(). r) - v.begin();
 
   contador[pos1]++;
   contador[pos2]--;
