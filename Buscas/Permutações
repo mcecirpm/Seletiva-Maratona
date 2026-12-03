@@ -1,4 +1,4 @@
-//Dá para fazer com n <= 11 (complexidade é O(N!))
+//(complexidade é O(N!))
 //Dá para fazer com string também
 
 #include<bits/stdc++.h>
