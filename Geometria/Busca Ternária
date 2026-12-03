@@ -1,4 +1,4 @@
-//Elas encontram o MÍNIMO, para ver o máximo, basta trocar os <
+//Elas encontram o MÍNIMO, para ver o máximo, basta trocar os < dos f
 //F calcula a função pela qual estamos procurando
 
 ===================== INTEIRA =================================
@@ -23,6 +23,17 @@ while(r -  L > 2){
     }
 }
 
+ll melhor_posicao = L;
+ll melhor_valor = f(L);
+
+for (ll x = L + 1; x <= r; x++) {
+    ll valor = f(x);
+    if (valor < melhor_valor) {
+        melhor_valor = valor;
+        melhor_posicao = x;
+    }
+}
+
 ====================== NÃO INTEIRA =============================
 for(int j = 0; j < 100; j++){
     ld m1 = L + (r - L) / 3;
@@ -44,3 +55,6 @@ for(int j = 0; j < 100; j++){
         r = m2;
     }
 }
+
+ld melhor_posicao = L + (r - L) / 2;
+ld melhor_valor = f(melhor_posicao);
