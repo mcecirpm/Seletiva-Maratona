@@ -1,0 +1,11 @@
+// Tem que tá em ordem crescente
+//a gente pode usar para buscar a menor resposta:
+
+ll menor = 0, maior = n - 1;
+while(menor <= maior){
+  ll meio = menor + (maior - menor)/2;
+  if(validar(meio)) menor = meio + 1;
+  else maior = meio - 1;
+}
+
+// resposta = menor;
