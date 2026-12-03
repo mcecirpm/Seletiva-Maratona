@@ -1,0 +1,46 @@
+//Elas encontram o MÍNIMO, para ver o máximo, basta trocar os <
+//F calcula a função pela qual estamos procurando
+
+===================== INTEIRA =================================
+while(r -  L > 2){
+    ll m1 = L + (r - L) / 3;
+    ll m2 = r - (r - L) / 3;
+
+    ll valor1 = f(m1);
+    ll valor2 = f(m2);
+
+    if (valor1 < valor2) {
+        r = m2;
+    } 
+
+    else if (valor1 > valor2) {
+        L = m1;
+    } 
+            
+    else {
+        L = m1;
+        r = m2;
+    }
+}
+
+====================== NÃO INTEIRA =============================
+for(int j = 0; j < 100; j++){
+    ld m1 = L + (r - L) / 3;
+    ld m2 = r - (r - L) / 3;
+
+    ld valor1 = f(m1);
+    ld valor2 = f(m2);
+
+    if (valor1 < valor2) {
+        r = m2;
+    } 
+
+    else if (valor1 > valor2) {
+        L = m1;
+    } 
+            
+    else {
+        L = m1;
+        r = m2;
+    }
+}
