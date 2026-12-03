@@ -9,7 +9,7 @@ while(menor <= maior){
   else maior = meio - 1;
 }
 
-// resposta = menor;
+// resposta = maior;
 
 =============================== DOUBLE ===================================
 long double menor = 0, maior = 1e9;
