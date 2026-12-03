@@ -1,0 +1,20 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+void bfs(vector<vector<int>> &vizinhos, vector<int> &distancia, int v){
+   distancia[v] = 0;
+   queue<int> fila;
+   fila.push(v);
+
+
+   while(!fila.empty()){
+       int u = fila.front(); fila.pop();
+       for(int w : vizinhos[u]){
+           if(distancia[w] == -1){
+               distancia[w] = distancia[u] + 1;
+               fila.push(w);
+           }
+       }
+   }
+}
