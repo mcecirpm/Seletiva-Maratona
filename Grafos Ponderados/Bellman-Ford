@@ -25,7 +25,7 @@ int main(){
   bool ciclo_negativo = false;
   for(auto [a, b, peso] : arestas){
     if(distancias[a] == INF) continue;
-    if(distancias[b] > distancias[a] + peso)){
+    if(distancias[b] > distancias[a] + peso){
       ciclo_negativo = true;
     }
   }
