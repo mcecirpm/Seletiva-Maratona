@@ -23,7 +23,9 @@ vector<int> menor_primo(n + 1, 0);
 
 for(int i = 2; i <= n; i++){
   if(menor_primo[i] != 0) continue;
-  for(int j = i; j <= n; j += i) menor_primo[j] = i;
+  for(int j = i; j <= n; j += i){
+    if(menor_primo[j] == 0) menor_primo[j] = i;
+  }
 }
 
 vector<pair<int, int>> primos;
@@ -36,7 +38,7 @@ while(atual > 1){
       expoente++;
   }
 
-  primos.push_back(primo_atual, expoente);
+  primos.push_back({primo_atual, expoente});
 }
 
 
