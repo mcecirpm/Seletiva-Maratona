@@ -1,3 +1,4 @@
+//pressupõe vetores não nulos
 ll cross(ll x1, ll y1, ll x2, ll y2){
     return x1*y2 - x2*y1;
 }
