@@ -1,0 +1,12 @@
+//com compressão
+for(auto [l:r] : events){
+  int pos1 = lower_bound(v.begin(), v.end(), l);
+  int pos2 = lower_bound(v.begin(), v.end(). r);
+
+  contador[pos1]++;
+  contador[pos2]--;
+}
+
+for(int i = 1; i < n; i++){
+  prefix_sum[i] = prefix_sum[i-1] + contador[i];
+}
