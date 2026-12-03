@@ -27,7 +27,6 @@ struct BitTrie {
             atual = tr[atual].nxt[bit];
             tr[atual].subtree_cnt++;
         }
-        tr[atual].subtree_cnt++;
     }
 };
 
