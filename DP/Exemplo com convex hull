@@ -1,0 +1,137 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const ll INF = 1000000000000000000;
+
+//isso eh para maximo, para minimo: a -> -a | b -> -b (o resultado tambem vai tah negativado)
+struct Reta {
+    ll a, b, x_inter;
+    int indice;
+};
+
+//O(1)
+ll interseccao(Reta x, Reta y){
+    assert(x.a != y.a);
+    if(((x.b - y.b) < 0) != ((y.a - x.a) < 0) && ((x.b - y.b) % (y.a - x.a))!= 0) return (x.b - y.b)/(y.a - x.a) - 1;
+    return (x.b - y.b)/(y.a - x.a);
+}
+
+//colocando as retas por ordem decrescente de coef angular | O(1) amortizado
+void colocar_frente(ll a, ll b, int indice, deque<Reta> &cht){
+    if(!cht.empty() && cht[0].a == a){ 
+        if(cht.front().b >= b) return; //tem o mesmo coeficiente mas o b eh maior
+        cht.pop_front();
+    }
+    while(cht.size() >= 2){
+        auto x = cht[0]; //copia do elemento
+        if(interseccao(x, {a, b, 0, indice}) >= x.x_inter) cht.pop_front();
+        else break;
+    }
+    cht.push_front({a, b, INF, indice});
+    if(cht.size() > 1) cht[0].x_inter = interseccao(cht[0], cht[1]);
+}
+
+//colocando por ordem crescente de coef angular | O(1) amortizado
+void colocar_tras(ll a, ll b, deque<Reta> &cht){
+    if(!cht.empty() && cht.back().a == a){ 
+        if(cht.back().b >= b) return;
+        cht.pop_back(); //tem o mesmo coeficiente, mas o b eh menor
+    }
+    while(cht.size() >= 2){
+        auto x = cht[cht.size() - 2];
+        auto y = cht[cht.size() - 1];
+        if(interseccao(y, {a, b, 0}) <= x.x_inter) cht.pop_back();
+        else break;
+
+    }
+
+    if(!cht.empty()) cht.back().x_inter = interseccao(cht.back(), {a, b, 0});
+
+    cht.push_back({a, b, INF});
+}
+
+//para poder usar essa, eles precisam ja estarem ordenadas | O(1) amortizado
+ll query_ordenada(ll x, deque<Reta> &cht){
+    assert(!cht.empty());
+    while(cht.size() >= 2 && cht[0].x_inter < x) cht.pop_front();
+    return cht[0].a * x + cht[0].b;
+}
+
+//para nao ta ordenada | O(log n);
+pair<ll, int> query_desordenada(ll x, deque<Reta> &cht){
+    assert(!cht.empty());
+    int esquerda = 0, direita =  cht.size() - 1;
+    while(esquerda < direita){
+        int meio = esquerda + (direita - esquerda)/2;
+        if(cht[meio].x_inter < x) esquerda = meio + 1;
+        else direita = meio;
+    }
+
+    return {cht[esquerda].a*x + cht[esquerda].b, cht[esquerda].indice};
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n, l; cin>>n>>l;
+    vector<pair<ll, int>> velocidade(n);
+    for(int i = 0; i < n; i++){
+        ll atual; cin>>atual;
+        velocidade[i] = {atual, i};
+    }
+
+    sort(velocidade.begin(), velocidade.end());
+    
+
+    vector<vector<ll>> lembrancas(n, vector<ll>(l, 0));
+    vector<vector<int>> reconstruir(n, vector<int>(l, 0));
+
+    for(int raia = l - 1; raia >= 0; raia--){
+        deque<Reta> cht; // para nao misturar as retas de cada camada
+        for(int i = n - l + raia; i >= 0; i--){
+            if(raia == l - 1) lembrancas[i][raia] = (n - i)*velocidade[i].first;
+            else{
+                if(i != n - 1) colocar_frente(i + 1, lembrancas[i + 1][raia + 1], i + 1, cht);
+                pair<ll, int> oi = query_desordenada(velocidade[i].first, cht); //tamos vendo as velocidades em ordem nao crescente
+                lembrancas[i][raia] = oi.first - i*velocidade[i].first;
+                reconstruir[i][raia] = oi.second;
+            }
+        }
+    }
+
+    long double media = (long double)lembrancas[0][0]/n;
+    cout<<fixed<<setprecision(10)<<media<<"\n";
+
+
+    //reconstruir o caminho
+    vector<bool> eh_comeco(n, false);
+    int i = 0, raia = 0;
+    while((i < n) && (raia < l)){
+        eh_comeco[i] = true;
+        i = reconstruir[i][raia];
+        raia++;
+    }
+
+    vector<int> resposta(n, 0);
+    int raia_atual = 0;
+    for(int i = 0; i < n; i++){
+        if(eh_comeco[i]) raia_atual++;
+        resposta[velocidade[i].second] = raia_atual;
+    }
+
+    for(int i = 0; i < n; i++) cout<<resposta[i]<<" ";
+    cout<<"\n";
+}
+
+/*
+dp[i][raia - 1] = max{dp[a][raia] + (a - i)v[i]}
+                = -iv[i] + max{dp[a][raia] + av[i]};
+
+reta : dp[a][raia] + av[i];
+coef linear -> dp[a][raia] (precisamos deixar ele calculado primeiro)
+coef angular -> a
+
+
+fazer de tras para frente
+*/
